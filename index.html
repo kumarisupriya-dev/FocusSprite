@@ -6,11 +6,10 @@
     <title>FocusSprite — Quiet Study Companion</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?
-family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'
-fill='none' stroke='%234F6F52' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d'M7 20h10'/><path d='M12 20v-9'/><path d='M12 11c0-4 3-7 7-7-1 4-3 7-7 7z'/><path d='M12 12c0-3.5-2.5-6-6-6 0 3.5 2.5 6 6 6z'/></svg>">
+fill='none' stroke='%234F6F52' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M7 20h10'/><path d='M12 20v-9'/><path d='M12 11c0-4 3-7 7-7-1 4-3 7-7 7z'/><path d='M12 12c0-3.5-2.5-6-6-6 0 3.5 2.5 6 6 6z'/></svg>">
 </head>
 <body>
 <div class="desk-shell">
@@ -85,11 +84,11 @@ fill='none' stroke='%234F6F52' stroke-width='2' stroke-linecap='round' stroke-li
             <div class="timer-ring-wrapper">
                 <svg class="timer-ring" width="210" height="210" viewBox="0 0 210 210">
                     <circle class="ring-track" cx="105" cy="105" r="92"/>
-                    <circle id="ring-progress" class="ring-progress cx=105" cy="105" r="92"/>
+                    <circle id="ring-progress" class="ring-progress" cx="105" cy="105" r="92"/>
                 </svg>
                 <div class="timer-readout">
                     <span id="phase-label" class="phase-label">Focus Block</span>
-                    <div id="timer-display" class="timer-dislay">25:00</div>
+                    <div id="timer-display" class="timer-display">25:00</div>
                 </div>
             </div>
             <div class="timer-controls">
@@ -116,7 +115,7 @@ fill='none' stroke='%234F6F52' stroke-width='2' stroke-linecap='round' stroke-li
         </section>
         <section class="paper-card bot-panel" aria-label="Study Companion Bot">
             <div class="bot-header">
-                <div class="bot-indentity">
+                <div class="bot-identity">
                     <div class="bot-avatar" aria-hidden="true">
                         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M12 3a6 6 0 0 0 6 6v4a6 6 0 0 1-12 0V9a6 6 0 0 0 6-6z"/>
@@ -139,15 +138,15 @@ fill='none' stroke='%234F6F52' stroke-width='2' stroke-linecap='round' stroke-li
                 </div>
             </div>
             <div class="quick-prompts">
-                <button type="button" class="primpt-chip" data-prompt="Break down my current task into 3 tiny steps.">Break down task</button>
+                <button type="button" class="prompt-chip" data-prompt="Break down my current task into 3 tiny steps.">Break down task</button>
                 <button type="button" class="prompt-chip" data-prompt="I feel stuck and procrastinating, give me a 2-minute nudge.">Feel stuck</button>
                 <button type="button" class="prompt-chip" data-prompt="Suggest a quick desk stretch for my break.">Break stretch</button>
             </div>
             <div id="chat-messages" class="chat-messages" aria-live="polite">
                 <div class="message bot-message">
-                    <div class="message=sendewr">Kiri</div>
+                    <div class="message=sender">Kiri</div>
                     <div class="message-content">
-                        Quiet desk ready. Pick a single small task on the left on the left and start and start your timer whenever you are set.
+                        Quiet desk ready. Pick a single small task on the left and start your timer whenever you are set.
                     </div>
                 </div>
             </div>
