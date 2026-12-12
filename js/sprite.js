@@ -63,7 +63,7 @@ export class SpriteCompanion {
         <circle cx="42" cy="40" r="2" fill="var(--text-ink)"/>
         <path d="M34 44.5 Q36 46 38 44.5" fill="none" stroke="var(--text-ink)" stroke-width="1.5" stroke-linecap="round"/>
         <circle cx="26.5" cy="42.5" r="2" fill="var(--color-clay)" opacity="0.3"/>
-        <circle cx="45.5" cy="42.5" r="2" fill="var(--color-clay)"/>
+        <circle cx="45.5" cy="42.5" r="2" fill="var(--color-clay)" opacity="0.3"/>
         `;
     }
     getPlanStageSvg(stageIndex) {
@@ -112,7 +112,7 @@ export class SpriteCompanion {
             ${this.getFaceSvg(mood)}
             <path d="M21 51 L51 51 L47 65 C46.6 66.5 45.3 67.5 43.8 67.5 L28.2 67.5 C26.7 67.5 25.4 66.5 25 65 Z" fill="var(--color-clay)" opacity="0.92"/>
             <rect x="19" y="48.5" width="34" height="4.5" rx="2" fill="var(--color-clay)"/>
-        <svg/>
+        </svg>
         `;
         }
         if (this.badgeEl) {
