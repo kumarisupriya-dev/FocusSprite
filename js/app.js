@@ -1,5 +1,6 @@
 import {SpriteCompanion} from "./sprite.js";
 import {audio} from "./audio.js";
+import {storage} from "./storage.js";
 
 const sprite = new SpriteCompanion();
 const timerDisplayEl = document.getElementById('timer-display');
@@ -16,6 +17,12 @@ const themeToggleBtn = document.getElementById('theme-toggle-btn');
 const rainToggleBtn = document.getElementById('rain-toggle-btn');
 const soundToggleBtn = document.getElementById('sound-toggle-btn');
 const soundIconEl = document.getElementById('sound-icon');
+const taskForm = document.getElementById('task-form');
+const currentTaskInput = document.getElementById('current-task-input');
+const winForm = document.getElementById('win-form');
+const winInput = document.getElementById('win-input');
+const winsListEl = document.getElementById('wins-list');
+const winsCountEl = document.getElementById('wins-count');
 const RING_RADIUS = 92;
 const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 ringProgressEl.style.strokeDasharray = `${RING_CIRCUMFERENCE} ${RING_CIRCUMFERENCE}`;
@@ -57,10 +64,14 @@ function switchPhase(nextPhase, completedNaturally = false) {
         audio.playBowlChime();
     }
     if (completedNaturally && timerState.phase === 'focus') {
-        timerState.sessionsToday += 1;
-        timerState.minutesToday += timerState.focusMinutes;
-        sessionsTodayEl.textContent = timerState.sessionsToday;
-        minutesTodayEl.textContent = timerState.minutesToday;
+        const taskText = currentTaskInput.value.trim();
+        const winLabel = taskText
+        ? `Completed ${timerState.focusMinutes}m: ${taskText}`
+        : `Completed ${timerState.focusMinutes}m focus block`;
+        storage.recordFocusSession(timerState.focusMinutes);
+        storage.addWin(winLabel);
+        renderStats();
+        renderWins();
     }
     timerState.phase = nextPhase;
     const mins = nextPhase === 'focus' ? timerState.focusMinutes : timerState.breakMinutes;
@@ -185,7 +196,53 @@ rainToggleBtn.addEventListener('click', () => {
     const isOn = audio.toggleRain();
     rainToggleBtn.classList.toggle('active', isOn);
 });
+function renderStats() {
+    const data = storage.load();
+    timerState.sessionsToday = data.sessionsToday;
+    timerState.minutesToday = data.minutesToday;
+    sessionsTodayEl.textContent = data.sessionsToday;
+    minutesTodayEl.textContent = data.minutesToday;
+    streakCountEl.textContent = data.streak;
+}
+function renderWins() {
+    const data = storage.load();
+    winsCountEl.textContent = `${data.wins.length} logged`;
+    winsListEl.innerHTML = '';
+    if (data.wins.length === 0) {
+        const emptyItem = document.createElement('li');
+        emptyItem.className = 'empty-win';
+        emptyItem.textContent = 'Finish a focus block or log a win here.';
+        winsListEl.appendChild(emptyItem);
+        return;
+    }
+    data.wins.forEach(win => {
+        const li = document.createElement('li');
+        li.textContent = `${win.time} - ${win.text}`;
+        winsListEl.appendChild(li);
+    });
+}
+taskForm.addEventListener('submit' , (e) => {
+    e.preventDefault();
+    currentTaskInput.blur();
+    audio.playTap();
+});
+currentTaskInput.addEventListener('input', () => {
+    storage.setCurrentTask(currentTaskInput.value);
+});
+winForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const text = winInput.value.trim();
+    if (!text) return;
+    storage.addWin(text);
+    winInput.value = '';
+    audio.playTap();
+    renderWins();
+});
+const savedState = storage.load();
+currentTaskInput.value = savedState.currentTask;
 updateSoundUI();
 applyTheme(localStorage.getItem(THEME_KEY) || 'light');
+renderStats();
+renderWins();
 sprite.render('resting', timerState.sessionsToday);
 updateTimerUI();
