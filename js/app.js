@@ -1,4 +1,5 @@
 import {SpriteCompanion} from "./sprite.js";
+import {audio} from "./audio.js";
 
 const sprite = new SpriteCompanion();
 const timerDisplayEl = document.getElementById('timer-display');
@@ -12,6 +13,9 @@ const sessionsTodayEl = document.getElementById('sessions-today');
 const minutesTodayEl = document.getElementById('minutes-today');
 const streakCountEl = document.getElementById('streak-count');
 const themeToggleBtn = document.getElementById('theme-toggle-btn');
+const rainToggleBtn = document.getElementById('rain-toggle-btn');
+const soundToggleBtn = document.getElementById('sound-toggle-btn');
+const soundIconEl = document.getElementById('sound-icon');
 const RING_RADIUS = 92;
 const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 ringProgressEl.style.strokeDasharray = `${RING_CIRCUMFERENCE} ${RING_CIRCUMFERENCE}`;
@@ -49,6 +53,9 @@ function updateTimerUI() {
 }
 function switchPhase(nextPhase, completedNaturally = false) {
     pauseTimer();
+    if (completedNaturally) {
+        audio.playBowlChime();
+    }
     if (completedNaturally && timerState.phase === 'focus') {
         timerState.sessionsToday += 1;
         timerState.minutesToday += timerState.focusMinutes;
@@ -100,6 +107,7 @@ function resetTimer() {
     updateTimerUI();
 }
 startPauseBtn.addEventListener('click', () => {
+    audio.playTap();
     if (timerState.isRunning) {
         pauseTimer();
         sprite.render('resting', timerState.sessionsToday, 'Timer paused. Pick up whenever you are ready.');
@@ -107,13 +115,18 @@ startPauseBtn.addEventListener('click', () => {
         startTimer();
     }
 });
-resetBtn.addEventListener('click', resetTimer);
+resetBtn.addEventListener('click', () => {
+    audio.playTap();
+    resetTimer();
+});
 skipPhaseBtn.addEventListener('click', () => {
+    audio.playTap();
     const nextPhase = timerState.phase === 'focus' ? 'break' : 'focus';
     switchPhase(nextPhase, false);
 });
 presetBtns.forEach(btn => {
     btn.addEventListener('click', () => {
+        audio.playTap();
         presetBtns.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         timerState.focusMinutes = Number(btn.getAttribute('data-focus')) || 25;
@@ -147,6 +160,32 @@ themeToggleBtn.addEventListener('click', () => {
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
     applyTheme(isDark ? 'light' : 'dark');
 });
+function updateSoundUI() {
+    if (audio.isMuted) {
+        soundToggleBtn.classList.remove('active');
+        soundIconEl.innerHTML = `
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+        <line x1="23" y1="9" x2="17" y2="15"/>
+        <line x1="17" y1="9" x2="23" y2="15"/>
+    `;
+    } else {
+        soundToggleBtn.classList.add('active');
+        soundIconEl.innerHTML = `
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+        <path d="M15.54 8.46 a 5 5 0 0 1 0 7.07"/>  
+    `;
+    }
+}
+soundToggleBtn.addEventListener('click', () => {
+    audio.toggleMute();
+    updateSoundUI();
+    if (!audio.isMuted) audio.playTap();
+});
+rainToggleBtn.addEventListener('click', () => {
+    const isOn = audio.toggleRain();
+    rainToggleBtn.classList.toggle('active', isOn);
+});
+updateSoundUI();
 applyTheme(localStorage.getItem(THEME_KEY) || 'light');
 sprite.render('resting', timerState.sessionsToday);
 updateTimerUI();
